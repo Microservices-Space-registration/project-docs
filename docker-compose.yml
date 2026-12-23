@@ -50,6 +50,28 @@ services:
       retries: 10
     networks: [backend]
 
+  auth-service:
+    build: ../auth-service
+    # Sin puertos al host: solo se llega por el gateway (RN-AUTH-10).
+    environment:
+      AUTH_DB_URL: jdbc:postgresql://postgres:5432/authdb
+      AUTH_DB_USER: auth
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?defina AUTH_DB_PASSWORD en .env}
+    secrets:
+      # La clave privada solo la ve este servicio (RN-AUTH-09).
+      - source: jwt_private
+        target: jwt_private.pem
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health | grep -q UP"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    networks: [backend]
+
   api-gateway:
     build: ../api-gateway # repo hermano clonado junto a project-docs (ADR-0006)
     ports:
@@ -68,6 +90,8 @@ services:
     networks: [backend]
 
 secrets:
+  jwt_private:
+    file: ./secrets/jwt_private.pem
   jwt_public:
     file: ./secrets/jwt_public.pem
 

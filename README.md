@@ -10,11 +10,11 @@ Microservicios con Java 17, Spring Boot, React, PostgreSQL, MongoDB, RabbitMQ, J
 - Guía para agentes de IA: [CLAUDE.md](CLAUDE.md)
 
 ## Levantar el sistema
-Clone los repos como carpetas hermanas (el compose construye `../api-gateway`).
+Clone los repos como carpetas hermanas (el compose construye `../api-gateway` y `../auth-service`).
 ```
 cp .env.example .env          # cambie las contraseñas
 sh scripts/generate-keys.sh   # par RSA de desarrollo en secrets/ (ignorado por git); ejecútelo antes de `up`
-docker compose up -d --build  # bases y RabbitMQ (sin puertos al host) + gateway en http://localhost:8080
+docker compose up -d --build  # bases, RabbitMQ y auth-service (sin puertos al host) + gateway en http://localhost:8080
 docker compose down -v        # apaga y borra los datos
 ```
 El gateway recibe solo la clave **pública**; la privada es para `auth-service`.
