@@ -1,0 +1,31 @@
+# Workflow reutilizable para el frontend (Node, npm).
+name: node-ci
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Probar
+        run: npm test --if-present
+
+      - name: Construir la imagen Docker
+        run: docker build -t "${{ github.event.repository.name }}:ci" .
