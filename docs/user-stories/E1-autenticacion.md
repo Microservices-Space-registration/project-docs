@@ -111,4 +111,12 @@ CA-2 Un USER intenta cambiar roles
 
 CA-3 Usuario inexistente
   Entonces recibe 404
+
+CA-4 ADMIN inicial por seed
+  Dado que ADMIN_EMAIL y ADMIN_PASSWORD están definidas
+  Cuando auth-service arranca y no existe un usuario con ese email
+  Entonces se crea con rol ADMIN
+  Y si el email ya existe no se modifica, y si solo una de las dos variables está definida el servicio no arranca
 ```
+
+> **Detalles:** el rol del que llama se lee de `X-User-Role` (RN-AUTH-10) y se comprueba en el servicio. Sin identidad (`X-User-Id` o `X-User-Role` ausentes o inválidas) → 401; un `{id}` que no es UUID o un rol distinto de `USER`/`ADMIN` → 400. El seed solo crea cuentas nuevas: nunca promueve ni cambia la contraseña de una que ya existe, y la contraseña no se registra en logs.

@@ -5,7 +5,7 @@ Servicio: `auth-service`. Historias: [E1](../user-stories/E1-autenticacion.md)
 |---|---|
 | RN-AUTH-01 | El email es único. Se normaliza a minúsculas y sin espacios antes de comparar y guardar. |
 | RN-AUTH-02 | La contraseña tiene entre 8 y 72 caracteres y, además, como máximo **72 bytes en UTF-8** (límite de BCrypt, que ignora lo que excede): 36 «ñ» (2 bytes cada una) pasan y 37 no. Se guarda con BCrypt. Nunca se registra en logs ni se devuelve. |
-| RN-AUTH-03 | Todo registro público crea rol `USER`. `ADMIN` solo se asigna por seed inicial o por otro `ADMIN`. |
+| RN-AUTH-03 | Todo registro público crea rol `USER`. `ADMIN` solo se asigna por seed inicial o por otro `ADMIN`. El seed lee `ADMIN_EMAIL` y `ADMIN_PASSWORD` al arrancar: si ambas están definidas y no existe un usuario con ese email, lo crea con rol `ADMIN` (la contraseña cumple RN-AUTH-02 y se guarda con BCrypt). Es idempotente: si el email ya existe no lo toca (no promueve ni cambia la contraseña de una cuenta existente). Si solo una de las dos variables está definida, o sus valores son inválidos, el servicio no arranca. La contraseña no se registra en logs. |
 | RN-AUTH-04 | Login fallido devuelve el mismo mensaje y código 401 si el email no existe o la contraseña es incorrecta (evita enumerar usuarios). |
 | RN-AUTH-05 | Tras 5 intentos fallidos consecutivos la cuenta se bloquea 15 minutos (423). Un login correcto reinicia el contador. |
 | RN-AUTH-06 | Access token: 15 minutos. Refresh token: 7 días. |
