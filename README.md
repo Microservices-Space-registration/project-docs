@@ -9,6 +9,14 @@ Microservicios con Java 17, Spring Boot, React, PostgreSQL, MongoDB, RabbitMQ, J
 - Decisiones (ADRs): [docs/adr/](docs/adr/)
 - Guía para agentes de IA: [CLAUDE.md](CLAUDE.md)
 
+## Levantar la infraestructura
+```
+cp .env.example .env     # cambie las contraseñas
+docker compose up -d     # PostgreSQL, MongoDB y RabbitMQ (sin puertos publicados al host)
+docker compose down -v   # apaga y borra los datos
+```
+Las bases se crean solo la primera vez que existe el volumen. Si cambia una contraseña en `.env` después, ejecute `docker compose down -v` para recrearlas.
+
 ## Plan de implementación (cortes verticales, en orden)
 Detalle con prioridad y puntos en [docs/backlog.md](docs/backlog.md) (29 historias, 129 puntos).
 

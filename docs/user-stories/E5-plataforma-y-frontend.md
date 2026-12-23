@@ -35,7 +35,8 @@ CA-5 Rutas
 ```gherkin
 CA-1 Arranque
   Cuando ejecuto docker compose up
-  Entonces PostgreSQL, MongoDB, RabbitMQ y el gateway quedan healthy
+  Entonces PostgreSQL, MongoDB y RabbitMQ quedan healthy
+  (cada microservicio, el gateway y el frontend se añaden al compose con su propia historia)
 
 CA-2 Aislamiento
   Entonces las bases de datos y el broker no publican puertos al host
