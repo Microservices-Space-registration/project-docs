@@ -25,7 +25,7 @@ Tiene reglas de negocio reales (solapamientos, horarios, cancelaciones, precios 
 Registro y login con JWT, catálogo de espacios, reserva con pago simulado, cancelación con reembolso, notificaciones simuladas (registro en BD, no email real).
 
 ## Fuera de alcance v1
-Pasarela de pago real, envío real de email/SMS, reservas recurrentes, lista de espera, múltiples monedas, app móvil.
+Pasarela de pago real, envío real de email/SMS, reservas recurrentes, lista de espera, múltiples monedas, app móvil, límite de peticiones (rate limit) y métricas o trazas distribuidas. CORS no hace falta: el navegador llama siempre al mismo origen (nginx del frontend hace proxy de `/api`).
 
 ## Supuestos (confirmar o corregir)
 1. Moneda única: **COP**, sin decimales.

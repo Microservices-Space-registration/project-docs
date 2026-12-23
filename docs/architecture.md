@@ -21,7 +21,7 @@ flowchart LR
 ## Servicios
 | Servicio | Responsabilidad | Datos | Puerto |
 |---|---|---|---|
-| `api-gateway` | Punto único de entrada, valida JWT, enruta, pone `X-User-*`, CORS, rate limit | no tiene | 8080 |
+| `api-gateway` | Punto único de entrada, valida JWT, enruta, pone `X-User-*`, responde 503/504 si un servicio no contesta y sirve el Swagger UI unificado | no tiene | 8080 |
 | `auth-service` | Cuentas, login, refresh tokens, roles | PostgreSQL `authdb` | 8081 |
 | `resource-service` | Catálogo, horarios, búsqueda | MongoDB `resourcedb` | 8082 |
 | `booking-service` | Reservas, precios, pagos simulados, outbox | PostgreSQL `bookingdb` | 8083 |
@@ -74,7 +74,8 @@ Los cambios al contrato son compatibles hacia atrás: se añaden campos, no se q
 ## Convenciones transversales
 - **API:** REST, JSON, rutas bajo `/api/<servicio>/...`, errores como `application/problem+json` (RFC 7807), fechas ISO-8601 en UTC, paginación `?page=&size=`.
 - **Seguridad:** JWT RS256 (RN-AUTH-09), refresh con rotación, BCrypt, validación de entrada con Bean Validation, secretos solo por variables de entorno o archivos montados, nunca en el repositorio.
-- **Observabilidad:** logs JSON con `traceId` propagado desde el gateway, endpoints `/actuator/health`, métricas Micrometer.
+- **Observabilidad:** `/actuator/health` en cada servicio (lo usan los healthchecks del compose) y logs a la salida estándar. Logs JSON con `traceId`, métricas y trazas distribuidas quedan fuera de v1.
+- **Documentación de las APIs:** cada servicio publica su OpenAPI (springdoc) y el gateway los reúne en un único Swagger UI, `http://localhost:8080/swagger-ui.html`, que se desactiva con `DOCS_ENABLED=false` (US-GW-02, ADR-0007).
 - **Configuración:** 12-factor, todo por variables de entorno con valores por defecto solo para desarrollo.
 - **Contenerización:** Dockerfile multi-etapa por servicio, usuario no root, `docker compose` con healthchecks y `depends_on: service_healthy`.
 - **Pruebas:** unitarias para reglas de negocio (RN-*), integración con Testcontainers (PostgreSQL, MongoDB, RabbitMQ), pruebas de contrato de eventos, un flujo end-to-end en compose.

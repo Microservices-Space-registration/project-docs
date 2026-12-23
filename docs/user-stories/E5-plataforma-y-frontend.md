@@ -11,7 +11,7 @@ Historias transversales: gateway, operación y pantallas. Reglas: [auth.md](../b
 ```gherkin
 CA-1 Token válido
   Cuando llamo a una ruta protegida con un access token vigente
-  Entonces el gateway reenvía la petición con X-User-Id y X-User-Role
+  Entonces el gateway reenvía la petición con X-User-Id, X-User-Role y X-User-Email
 
 CA-2 Sin token, token inválido o expirado
   Entonces recibo 401 con application/problem+json
@@ -21,10 +21,16 @@ CA-3 Cabeceras falsificadas
   Entonces el gateway las descarta y pone las del token
 
 CA-4 Rutas públicas
-  Entonces /api/auth/register, /api/auth/login y /api/auth/refresh no exigen token
+  Entonces /api/auth/register, /api/auth/login, /api/auth/refresh y /api/auth/logout no exigen token
 
 CA-5 Rutas
   Entonces /api/auth, /api/resources, /api/bookings y /api/notifications se enrutan a su servicio
+  Y cualquier otra ruta responde 404 con application/problem+json
+
+CA-6 Servicio no disponible
+  Cuando el servicio destino no acepta la conexión o no responde a tiempo
+  Entonces recibo 503 (sin conexión) o 504 (sin respuesta a tiempo) con application/problem+json
+  Y el mensaje no revela nombres de host ni detalles internos
 ```
 
 ## US-GW-02 · Documentación unificada de las APIs
