@@ -75,6 +75,8 @@ CA-3 Refresh token vencido o inexistente
 CA-4 Solo se almacena el hash del refresh token
 ```
 
+> **Dónde viaja el token ([ADR-0008](../adr/0008-refresh-token-en-cookie-httponly.md)):** el navegador lo envía en la cookie `HttpOnly` `refresh_token` (sin cuerpo); otros clientes lo envían en el cuerpo `{"refreshToken": "…"}`. Si llegan ambos, manda la cookie. Cada renovación (igual que `register` y `login`) responde además con la cookie nueva. Todos los 401 llevan el mismo mensaje: no se revela si el token no existía, venció, ya estaba usado o estaba revocado.
+
 ## US-AUTH-04 · Cerrar sesión
 **Prioridad:** Media · **Puntos:** 2 · **Servicio:** auth-service · **Reglas:** RN-AUTH-08
 
@@ -90,6 +92,8 @@ CA-2 Logout repetido
   Cuando repito el logout con el mismo token
   Entonces recibo 204 (idempotente)
 ```
+
+> **Dónde viaja el token ([ADR-0008](../adr/0008-refresh-token-en-cookie-httponly.md)):** igual que en US-AUTH-03: en la cookie `HttpOnly` `refresh_token` o, si no hay cookie, en el cuerpo `{"refreshToken": "…"}`; si llegan ambos, manda la cookie. El logout no exige access token (el refresh token es la credencial), borra la cookie (`Max-Age=0`) y responde 204 siempre: también si el token no se envía, no existe, venció o ya estaba revocado.
 
 ## US-AUTH-05 · Gestionar roles
 **Prioridad:** Baja · **Puntos:** 3 · **Servicio:** auth-service · **Reglas:** RN-AUTH-03
