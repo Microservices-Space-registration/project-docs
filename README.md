@@ -18,6 +18,7 @@ docker compose up -d --build  # bases, RabbitMQ y auth-service (sin puertos al h
 docker compose down -v        # apaga y borra los datos
 ```
 El gateway recibe solo la clave **pública**; la privada es para `auth-service`.
+Cada contenedor lleva tope de memoria (`mem_limit`) y la JVM usa el 50 % del suyo como heap; así el stack completo ronda los 3 GB. En Windows, Docker Desktop (WSL2) por defecto puede quedarse con la mitad de la RAM: si va justo, limítelo en `%USERPROFILE%\.wslconfig` (`[wsl2]` `memory=6GB`) y ejecute `wsl --shutdown`.
 Las bases se crean solo la primera vez que existe el volumen. Si cambia una contraseña en `.env` después, ejecute `docker compose down -v` para recrearlas.
 
 ## CI de los servicios
