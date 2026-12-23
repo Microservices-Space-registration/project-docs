@@ -2,7 +2,7 @@
 
 Fuente de verdad: los archivos de [user-stories/](user-stories/). Este documento es el resumen y el orden de entrega. En GitHub, cada historia es un issue en el repositorio del servicio que la implementa, y todos se agrupan en el proyecto de la organización.
 
-Puntos de historia: escala Fibonacci. 1 punto = una tarea trivial de medio día; 8 = el máximo permitido por historia (si pasa de 8 se divide). **29 historias, 129 puntos.**
+Puntos de historia: escala Fibonacci. 1 punto = una tarea trivial de medio día; 8 = el máximo permitido por historia (si pasa de 8 se divide). **30 historias, 134 puntos.**
 
 ## Resumen por épica
 | Épica | Historias | Puntos |
@@ -11,8 +11,8 @@ Puntos de historia: escala Fibonacci. 1 punto = una tarea trivial de medio día;
 | E2 Espacios | 5 | 20 |
 | E3 Reservas y pagos | 9 | 41 |
 | E4 Notificaciones | 3 | 15 |
-| E5 Plataforma y frontend | 7 | 32 |
-| **Total** | **29** | **129** |
+| E5 Plataforma y frontend | 8 | 37 |
+| **Total** | **30** | **134** |
 
 ## Orden de entrega (cortes)
 | Corte | Historia | Prioridad | Pts | Repo |
@@ -29,6 +29,7 @@ Puntos de historia: escala Fibonacci. 1 punto = una tarea trivial de medio día;
 | 2 | US-RES-04 Buscar espacios | Alta | 5 | resource-service |
 | 2 | US-RES-05 Ver detalle de un espacio | Alta | 2 | resource-service |
 | 2 | US-FE-02 Pantallas de catálogo | Alta | 5 | frontend |
+| 2 | US-GW-02 Documentación unificada de las APIs | Media | 5 | api-gateway |
 | 3 | US-BKG-08 Ver el precio de mi reserva | Alta | 5 | booking-service |
 | 3 | US-BKG-01 Consultar disponibilidad | Alta | 5 | booking-service |
 | 3 | US-BKG-02 Reservar un espacio | Alta | 8 | booking-service |
@@ -47,7 +48,7 @@ Puntos de historia: escala Fibonacci. 1 punto = una tarea trivial de medio día;
 | 7 | US-AUTH-05 Gestionar roles | Baja | 3 | auth-service |
 | 7 | US-FE-04 Mis reservas, notificaciones y administración | Media | 3 | frontend |
 
-Puntos por corte: 0 = 6 · 1 = 18 · 2 = 25 · 3 = 20 · 4 = 21 · 5 = 13 · 6 = 10 · 7 = 16.
+Puntos por corte: 0 = 6 · 1 = 18 · 2 = 30 · 3 = 20 · 4 = 21 · 5 = 13 · 6 = 10 · 7 = 16.
 
 ## Etiquetas en GitHub
 `story`, `epic:auth|resources|bookings|notifications|platform`, `priority:alta|media|baja`, `points:2|3|5|8`, `corte:0` a `corte:7`.

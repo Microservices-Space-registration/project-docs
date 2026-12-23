@@ -21,7 +21,9 @@ Cada historia `US-*` es un issue en el repo del servicio que la implementa; el b
 5. Si tomas una decisión de arquitectura, añade un ADR en `docs/adr/`. Si cambias el contrato de un evento o una API, actualiza el doc en el mismo cambio.
 
 ## Definición de hecho (DoD)
-- Criterios Gherkin de la historia cubiertos por pruebas automáticas que pasan.
+- Cada criterio de aceptación cubierto por pruebas JUnit 5 que pasan, con caso feliz, caso no feliz y bordes (límites, nulos y vacíos, formatos, concurrencia). Mockito para colaboradores y Testcontainers para base de datos y broker; detalle en `docs/testing-y-documentacion-api.md`. En historias de infraestructura los criterios se verifican en CI o a mano y se anota en el PR.
+- `mvn verify` en verde con JaCoCo en 80 % de líneas y 70 % de ramas como mínimo. En lógica crítica (seguridad, precios, solapamientos, reembolsos), prueba de sensibilidad: romper la regla a propósito y comprobar que alguna prueba falla.
+- Endpoints nuevos documentados con OpenAPI (springdoc): resumen y un `@ApiResponse` por cada código que prometen las reglas, con `/swagger-ui.html` disponible.
 - Validación de entrada en los límites (Bean Validation) y errores como `application/problem+json`.
 - Sin secretos, contraseñas ni tokens en código, logs, ni el repositorio.
 - Autorización comprobada en el servicio (rol y propiedad del recurso), no solo en el gateway.

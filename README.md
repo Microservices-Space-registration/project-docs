@@ -35,13 +35,13 @@ jobs:
 - `project-docs` tiene su propio check, `validar`.
 
 ## Plan de implementación (cortes verticales, en orden)
-Detalle con prioridad y puntos en [docs/backlog.md](docs/backlog.md) (29 historias, 129 puntos).
+Detalle con prioridad y puntos en [docs/backlog.md](docs/backlog.md) (30 historias, 134 puntos).
 
 | # | Corte | Historias | Entregable |
 |---|---|---|---|
 | 0 | Base | US-OPS-01, 02 | `docker-compose` con Postgres, Mongo, RabbitMQ; CI por repo |
 | 1 | Cuentas | US-GW-01, US-AUTH-01, 02, US-FE-01 | Registro y login con JWT RS256, gateway valida |
-| 2 | Catálogo | US-RES-01 a 05, US-FE-02 | CRUD y búsqueda de espacios (MongoDB) |
+| 2 | Catálogo | US-RES-01 a 05, US-FE-02, US-GW-02 | CRUD y búsqueda de espacios (MongoDB) |
 | 3 | Reservas | US-BKG-08, 01, 02, 05 | Precio, disponibilidad y reserva sin solapamiento |
 | 4 | Pago y ciclo de vida | US-BKG-03, 04, 06, US-FE-03 | Pago idempotente, cancelación, expiración |
 | 5 | Eventos | US-BKG-09, US-NOT-01 | Outbox, RabbitMQ, consumidor idempotente, DLQ |

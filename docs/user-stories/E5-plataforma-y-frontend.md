@@ -27,6 +27,31 @@ CA-5 Rutas
   Entonces /api/auth, /api/resources, /api/bookings y /api/notifications se enrutan a su servicio
 ```
 
+## US-GW-02 · Documentación unificada de las APIs
+**Prioridad:** Media · **Puntos:** 5 · **Servicio:** api-gateway · **Reglas:** ADR-0007
+
+**Yo como** desarrollador o integrador **necesito poder** consultar la documentación OpenAPI de todos los microservicios en un único Swagger UI **para** conocer los endpoints, sus códigos de respuesta y probarlos sin acceder a cada servicio, **siguiendo estos criterios de aceptación:**
+
+```gherkin
+CA-1 Un solo Swagger UI
+  Cuando abro /swagger-ui.html en el gateway
+  Entonces puedo elegir entre la documentación de auth, resources, bookings y notifications
+
+CA-2 Documentos enrutados
+  Cuando pido /docs/{servicio}/v3/api-docs
+  Entonces el gateway devuelve el OpenAPI de ese servicio sin exigir token
+
+CA-3 Probar endpoints protegidos
+  Entonces el UI permite autorizar con un token Bearer y las peticiones pasan por el gateway con /api
+
+CA-4 Servicio caído
+  Cuando un servicio no responde
+  Entonces los demás documentos siguen disponibles y el caído muestra un error claro
+
+CA-5 Producción
+  Entonces el Swagger UI y los documentos se pueden desactivar con una propiedad de entorno
+```
+
 ## US-OPS-01 · Levantar todo el sistema con un comando
 **Prioridad:** Alta · **Puntos:** 3 · **Servicio:** project-docs (docker-compose) · **Reglas:** ver ADR-0001
 
