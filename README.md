@@ -1,0 +1,24 @@
+# Sistema de reservas de espacios
+
+Microservicios con Java 17, Spring Boot, React, PostgreSQL, MongoDB, RabbitMQ, JWT y Docker.
+
+- Visión y supuestos: [docs/00-vision.md](docs/00-vision.md)
+- Historias de usuario: [docs/user-stories/](docs/user-stories/)
+- Reglas de negocio: [docs/business-rules/](docs/business-rules/)
+- Arquitectura y patrones: [docs/architecture.md](docs/architecture.md)
+- Decisiones (ADRs): [docs/adr/](docs/adr/)
+- Guía para agentes de IA: [CLAUDE.md](CLAUDE.md)
+
+## Plan de implementación (cortes verticales, en orden)
+Detalle con prioridad y puntos en [docs/backlog.md](docs/backlog.md) (29 historias, 129 puntos).
+
+| # | Corte | Historias | Entregable |
+|---|---|---|---|
+| 0 | Base | US-OPS-01, 02 | `docker-compose` con Postgres, Mongo, RabbitMQ; CI por repo |
+| 1 | Cuentas | US-GW-01, US-AUTH-01, 02, US-FE-01 | Registro y login con JWT RS256, gateway valida |
+| 2 | Catálogo | US-RES-01 a 05, US-FE-02 | CRUD y búsqueda de espacios (MongoDB) |
+| 3 | Reservas | US-BKG-08, 01, 02, 05 | Precio, disponibilidad y reserva sin solapamiento |
+| 4 | Pago y ciclo de vida | US-BKG-03, 04, 06, US-FE-03 | Pago idempotente, cancelación, expiración |
+| 5 | Eventos | US-BKG-09, US-NOT-01 | Outbox, RabbitMQ, consumidor idempotente, DLQ |
+| 6 | Sesión robusta | US-AUTH-03, 04 | Refresh con rotación, logout |
+| 7 | Extras | US-BKG-07, US-NOT-02, 03, US-AUTH-05, US-FE-04 | Administración y recordatorios |
