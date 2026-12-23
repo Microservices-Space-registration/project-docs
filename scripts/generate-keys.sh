@@ -13,5 +13,7 @@ fi
 
 openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out secrets/jwt_private.pem
 openssl rsa -in secrets/jwt_private.pem -pubout -out secrets/jwt_public.pem
-chmod 600 secrets/jwt_private.pem
+# 644 y no 600: el contenedor corre como usuario no root y en Linux el bind mount conserva el dueño del host.
+# Son claves solo de desarrollo; en producción el secreto viene del orquestador.
+chmod 644 secrets/jwt_private.pem
 echo "Claves creadas en secrets/"
