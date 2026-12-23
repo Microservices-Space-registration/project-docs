@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar docker-compose con la plantilla de variables
+        run: |
+          cp .env.example .env
+          docker compose config -q
+
+      - name: El compose debe fallar si falta una contraseña
+        run: |
+          rm .env
+          if docker compose config -q 2>/dev/null; then
+            echo "::error::el compose no debería validar sin .env"; exit 1
+          fi
+
+      - name: Revisar scripts de inicialización
+        run: shellcheck docker/postgres/init.sh

@@ -17,6 +17,23 @@ docker compose down -v   # apaga y borra los datos
 ```
 Las bases se crean solo la primera vez que existe el volumen. Si cambia una contraseña en `.env` después, ejecute `docker compose down -v` para recrearlas.
 
+## CI de los servicios
+Los pipelines viven aquí como workflows reutilizables. Cada repo de servicio añade `.github/workflows/ci.yml`:
+```yaml
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  ci:
+    uses: Microservices-Space-registration/project-docs/.github/workflows/java-ci.yml@main   # frontend: node-ci.yml
+```
+- **Servicios Java:** `mvn verify` (compila, pruebas unitarias y de integración) y `docker build`.
+- **Frontend:** `npm ci`, `npm run build`, `npm test` y `docker build`.
+- El check se llama `ci / build`. Se marca como obligatorio en la protección de `main` de cada repo, de modo que un PR con pruebas fallidas no se puede fusionar.
+- `project-docs` tiene su propio check, `validar`.
+
 ## Plan de implementación (cortes verticales, en orden)
 Detalle con prioridad y puntos en [docs/backlog.md](docs/backlog.md) (29 historias, 129 puntos).
 
