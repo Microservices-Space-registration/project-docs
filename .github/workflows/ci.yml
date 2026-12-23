@@ -27,4 +27,4 @@ jobs:
           fi
 
       - name: Revisar scripts de inicialización
-        run: shellcheck docker/postgres/init.sh
+        run: shellcheck docker/postgres/init.sh scripts/generate-keys.sh

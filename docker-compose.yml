@@ -50,6 +50,27 @@ services:
       retries: 10
     networks: [backend]
 
+  api-gateway:
+    build: ../api-gateway # repo hermano clonado junto a project-docs (ADR-0006)
+    ports:
+      - "8080:8080"
+    secrets:
+      # Solo la clave pública, en /run/secrets/jwt_public.pem. Ejecute antes
+      # scripts/generate-keys.sh (sin él, Docker Desktop crea una carpeta y el gateway no arranca).
+      - source: jwt_public
+        target: jwt_public.pem
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health | grep -q UP"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 20s
+    networks: [backend]
+
+secrets:
+  jwt_public:
+    file: ./secrets/jwt_public.pem
+
 networks:
   backend:
 
